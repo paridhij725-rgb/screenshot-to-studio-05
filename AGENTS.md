@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Prototype architecture
-- Keep the prototype on the index route with in-page section navigation; the brief explicitly requires one page.
-- Keep sample flight data and search filtering in a browser-safe module; this prototype has no backend or external data services.
-- Define dashboard visual styles and semantic colors in src/styles.css; use the shared Button for actions.
+- Use the index route for the front-end-only welcome screen and pathless workspace layout routes for the dashboard and its five sibling workspaces; the demonstration brief requires dedicated pages.
+- Keep sample flight data and filtering in browser-safe modules; this prototype has no backend, authentication service, or external data services.
+- Define visual styles and semantic colors in src/styles.css; use the shared Button for actions and a shared workspace shell for navigation.
