@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Prototype architecture
+- Keep the prototype on the index route with in-page section navigation; the brief explicitly requires one page.
+- Keep sample flight data and search filtering in a browser-safe module; this prototype has no backend or external data services.
+- Define dashboard visual styles and semantic colors in src/styles.css; use the shared Button for actions.
