@@ -126,11 +126,14 @@ export function searchFlights(from: string, to: string) {
 }
 
 export function getTrendData(period: 'daily' | 'weekly' | 'monthly', route = 'All routes') {
-  const source = period === 'daily' ? trend : period === 'weekly' ? weeklyTrend : monthlyAirfare;
-  const labelKey = period === 'daily' ? 'day' : period === 'weekly' ? 'week' : 'month';
+  const source: Array<{ fare: number; previous: number; label: string }> = period === 'daily'
+    ? trend.map((item) => ({ ...item, label: item.day }))
+    : period === 'weekly'
+      ? weeklyTrend.map((item) => ({ ...item, label: item.week }))
+      : monthlyAirfare.map((item) => ({ ...item, label: item.month }));
   const multiplier = routeMultipliers[route] ?? 1;
   return source.map((item) => ({
-    label: item[labelKey],
+    label: item.label,
     fare: Math.round(item.fare * multiplier),
     previous: Math.round(item.previous * multiplier),
   }));
